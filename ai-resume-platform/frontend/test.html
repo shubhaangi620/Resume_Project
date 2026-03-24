@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Test</title>
+</head>
+<body>
+  <h1>Testing...</h1>
+  <div id="root"></div>
+  <script type="module">
+    // Simple test to see if React loads
+    console.log('Script is loading...');
+    
+    import React from 'react';
+    import ReactDOM from 'react-dom/client';
+    
+    console.log('React imported:', React);
+    
+    const App = () => {
+      return React.createElement('div', { style: { padding: '20px', fontFamily: 'Arial' } }, [
+        React.createElement('h1', { key: 1 }, 'React is Working!'),
+        React.createElement('p', { key: 2 }, 'If you see this, React loaded successfully.'),
+        React.createElement('p', { key: 3, style: { color: 'green' } }, '✓ Test passed')
+      ]);
+    };
+    
+    try {
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(React.createElement(App));
+      console.log('React rendered successfully!');
+    } catch (err) {
+      console.error('React render error:', err);
+      document.body.innerHTML = '<h1 style="color: red;">Error: ' + err.message + '</h1>';
+    }
+  </script>
+</body>
+</html>

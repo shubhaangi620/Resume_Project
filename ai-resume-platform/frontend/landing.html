@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeAI - Land Your Dream Job with Precision-Engineered Resumes</title>
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Landing page specific styles */
+    body {
+      background: var(--bg-primary);
+    }
+
+    .landing-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      z-index: 100;
+    }
+
+    .landing-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .landing-logo i {
+      color: var(--accent-primary);
+      font-size: 24px;
+    }
+
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .landing-nav a {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .landing-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .hero-section {
+      padding: 150px 60px 80px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-subtitle {
+      color: var(--accent-primary);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--accent-primary), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-description {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .section {
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-primary);
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .feature-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .step-card {
+      position: relative;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .step-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .step-time {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .testimonial-author {
+      flex: 1;
+    }
+
+    .testimonial-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .testimonial-stars {
+      color: var(--warning);
+      font-size: 14px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .pricing-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 16px;
+      padding: 40px;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-xl);
+      transform: scale(1.05);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      right: 30px;
+      background: var(--accent-primary);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pricing-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .pricing-price span {
+      font-size: 18px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .pricing-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .pricing-features li {
+      font-size: 14px;
+      color: var(--text-primary);
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li i {
+      color: var(--success);
+      font-size: 16px;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background 0.2s ease;
+    }
+
+    .faq-question:hover {
+      background: var(--bg-hover);
+    }
+
+    .faq-answer {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 24px 20px;
+      max-height: 200px;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0c4a6e 100%);
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      margin: 80px 60px;
+    }
+
+    .cta-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-description {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 30px;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cta-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+    }
+
+    .cta-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .landing-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-primary);
+      padding: 60px 60px 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      max-width: 1400px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social-link {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .footer-social-link:hover {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .footer-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 30px;
+      border-top: 1px solid var(--border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .made-with {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1024px) {
+      .features-grid,
+      .steps-grid,
+      .testimonials-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .section {
+        padding: 60px 30px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .landing-header {
+        padding: 0 20px;
+      }
+
+      .landing-nav {
+        display: none;
+      }
+
+      .hero-section {
+        padding: 120px 20px 60px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="landing-header">
+    <div class="landing-logo">
+      <i class="fas fa-file-alt"></i>
+      ResumeAI
+    </div>
+    <nav class="landing-nav">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div style="display: flex; gap: 12px;">
+      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Login</button>
+      <button class="btn btn-primary" onclick="window.location.href='signup.html'">
+        <i class="fas fa-rocket"></i>
+        Get Started
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-subtitle">AI-POWERED CAREER OPTIMIZATION</div>
+    <h1 class="hero-title">
+      Land Your Dream Job with<br>
+      <span class="highlight">Precision-Engineered Resumes</span>
+    </h1>
+    <p class="hero-description">
+      Stop fighting with outdated hiring systems. Our AI analyzes and transforms your experience into ATS-crushing resumes while preserving your unique voice.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary btn-lg" onclick="window.location.href='signup.html'">
+        <i class="fas fa-file-upload"></i>
+        Access My Resume
+      </button>
+      <button class="btn btn-secondary btn-lg">
+        <i class="fas fa-play"></i>
+        Watch Demo
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">100+</span>
+        <span class="hero-stat-label">Integrations</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">95%</span>
+        <span class="hero-stat-label">ATS Pass Rate</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">24hr</span>
+        <span class="hero-stat-label">Average Response</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <h2 class="section-title">Master Your Job Search</h2>
+      <p class="section-subtitle">
+        Comprehensive AI-driven tools that analyze, optimize, and transform your job search strategy at every step.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3 class="feature-title">ATS Optimization</h3>
+        <p class="feature-description">
+          Our AI reverse-engineers ATS algorithms to ensure your resume passes automated screening and lands on hiring manager's desks.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-key"></i>
+        </div>
+        <h3 class="feature-title">Keyword Injection</h3>
+        <p class="feature-description">
+          Intelligently embeds role-specific keywords from real job descriptions that match your actual experience.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3 class="feature-title">Semantic Analysis</h3>
+        <p class="feature-description">
+          Goes beyond keyword matching to understand context, ensuring authentic language that passes human review.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 class="feature-title">Privacy Shield</h3>
+        <p class="feature-description">
+          Your data is encrypted end-to-end. We never sell or share your information with third-party recruiters.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-list-ul"></i>
+        </div>
+        <h3 class="feature-title">Tailored Bullet Points</h3>
+        <p class="feature-description">
+          Smart bullet point generation that quantifies your impact with industry-standard metrics and compelling action verbs.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3 class="feature-title">Visual Proofs</h3>
+        <p class="feature-description">
+          Side-by-side comparisons showing exactly how we enhanced your resume with detailed scoring breakdowns.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section" id="how-it-works" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <h2 class="section-title">From Draft to Dream Offer in <span style="color: var(--accent-primary);">3 Simple Steps</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 class="step-title">Upload & Parse</h3>
+        <p class="step-description">
+          Drop your old resume or LinkedIn profile. Our AI automatically parses all sections, identifying key achievements and potential improvement areas.
+        </p>
+        <div class="step-time">
+          <i class="far fa-clock"></i>
+          ~2 min
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 class="step-title">Target & Optimize</h3>
+        <p class="step-description">
+          Paste any job description. ResumeAI analyzes requirements, identifies skill gaps, and rewrites your resume for maximum ATS compatibility.
+        </p>
+        <div class="step-time">
+          <i class="far fa-clock"></i>
+          ~5 min
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 class="step-title">Apply with Confidence</h3>
+        <p class="step-description">
+          Download your optimized resume, track applications, and let our AI coach prepare you for interviews. Track your applications and get real-time feedback.
+        </p>
+        <div class="step-time">
+          <i class="far fa-clock"></i>
+          ~3 min
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Joined by 10,000+ Success Stories</h2>
+      <div class="testimonial-stars" style="font-size: 24px; color: var(--warning); margin-top: 12px;">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">SB</div>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Sarah Berkowitz</div>
+            <div class="testimonial-role">Product Manager at Meta</div>
+          </div>
+        </div>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          I was stuck in an eternal 'ATS black hole' for months. After ResumeAI optimized my resume, I got 4 interview requests in 2 weeks and landed a product role at a growth stage SaaS startup. This tool literally changed my career!
+        </p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">JC</div>
+          <div class="testimonial-author">
+            <div class="testimonial-name">James Carter</div>
+            <div class="testimonial-role">Senior Engineer at Stripe</div>
+          </div>
+        </div>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          The semantic analysis feature is brilliant. It didn't just stuff keywords – it helped me articulate my contributions in a way that resonates with both ATS systems and human recruiters.
+        </p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">PT</div>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Priya Tandon</div>
+            <div class="testimonial-role">Design Lead at Airbnb</div>
+          </div>
+        </div>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          As a designer transitioning into product management, I wasn't sure how to position myself. The AI consultant walked me through repositioning my design work as product strategy. Incredible!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section" id="pricing" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <h2 class="section-title">Invest In Your Career</h2>
+      <p class="section-subtitle">
+        Choose the plan that matches your job search intensity. All plans include core AI optimization.
+      </p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">$0<span> /month</span></div>
+        <div class="pricing-description">Perfect for exploring our core AI capabilities.</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> 1 resume analysis</li>
+          <li><i class="fas fa-check"></i> Basic ATS score</li>
+          <li><i class="fas fa-check"></i> 5 keyword suggestions</li>
+          <li><i class="fas fa-check"></i> Email support</li>
+          <li><i class="fas fa-check"></i> PDF export</li>
+        </ul>
+        <button class="btn btn-secondary" style="width: 100%;" onclick="window.location.href='signup.html'">Get Started</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Professional</div>
+        <div class="pricing-price">$19<span> /month</span></div>
+        <div class="pricing-description">For active job seekers ready to land offers.</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Unlimited resume analysis</li>
+          <li><i class="fas fa-check"></i> Advanced ATS optimization</li>
+          <li><i class="fas fa-check"></i> Job-specific tailoring</li>
+          <li><i class="fas fa-check"></i> Cover letter generation</li>
+          <li><i class="fas fa-check"></i> Interview prep AI coach</li>
+          <li><i class="fas fa-check"></i> Priority support</li>
+        </ul>
+        <button class="btn btn-primary" style="width: 100%;" onclick="window.location.href='signup.html'">Get Started</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">$49<span> /month</span></div>
+        <div class="pricing-description">Premium features for executive job searches.</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Everything in Professional</li>
+          <li><i class="fas fa-check"></i> Executive resume formatting</li>
+          <li><i class="fas fa-check"></i> LinkedIn profile optimization</li>
+          <li><i class="fas fa-check"></i> Unlimited career coach sessions</li>
+          <li><i class="fas fa-check"></i> Advanced analytics dashboard</li>
+          <li><i class="fas fa-check"></i> White-glove support</li>
+        </ul>
+        <button class="btn btn-secondary" style="width: 100%;" onclick="window.location.href='signup.html'">Get Started</button>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="#" style="color: var(--accent-primary); font-size: 14px; font-weight: 500;">
+        View All Feature Comparisons →
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <h2 class="section-title">Got Questions?</h2>
+      <p class="section-subtitle">Everything you need to know about the platform and billing.</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does the ATS scoring work?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Our AI analyzes your resume against 50+ ATS compatibility metrics including keyword density, format readability, section structure, and semantic relevance. We simulate how major Applicant Tracking Systems (like Workday, Greenhouse, Lever) would parse your resume and provide a compatibility score out of 100.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is my data safe with ResumeAI?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Absolutely. We use bank-level 256-bit encryption for all data in transit and at rest. Your resumes are never used to train AI models, and we never share or sell your information with third parties. You can delete your data anytime.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can I cancel anytime?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Yes! All subscriptions are month-to-month with no long-term commitment. Cancel anytime from your account settings, and you'll retain access until the end of your billing period.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What makes ResumeAI different from ChatGPT?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          While ChatGPT is a general-purpose AI, ResumeAI is specifically trained on millions of real job postings, successful resumes, and ATS parsing algorithms. We provide actionable, job-specific optimizations with real ATS scoring – not just generic suggestions.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <div class="cta-section">
+    <h2 class="cta-title">Start Your Career Revolution</h2>
+    <p class="cta-description">
+      Join 10,000+ professionals who've already transformed their job search with AI.
+    </p>
+    <form class="cta-form" onsubmit="handleNewsletterSignup(event)">
+      <input type="email" class="cta-input" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-primary btn-lg">Subscribe</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="landing-logo">
+          <i class="fas fa-file-alt"></i>
+          ResumeAI
+        </div>
+        <p class="footer-description">
+          AI-powered career optimization platform helping professionals land their dream jobs through precision-engineered resumes and intelligent job matching.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-section-title">Product</h4>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-section-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-section-title">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Partners</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="font-size: 13px; color: var(--text-secondary);">
+        © 2026 ResumeAI Pro. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="made-with">
+        Made with <i class="fas fa-heart" style="color: var(--error);"></i> by Visily
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared/app.js"></script>
+  <script>
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const wasActive = faqItem.classList.contains('active');
+      
+      // Close all FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Open clicked item if it wasn't active
+      if (!wasActive) {
+        faqItem.classList.add('active');
+      }
+    }
+
+    function handleNewsletterSignup(event) {
+      event.preventDefault();
+      const email = event.target.querySelector('input').value;
+      showToast('Thanks for subscribing! Check your email.', 'success');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
